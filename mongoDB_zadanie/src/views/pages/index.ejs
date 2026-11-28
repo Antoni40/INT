@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<main>
+    <ul>
+        <% tasks.forEach(task => {%>
+        <li>
+            <b><%= task.title %></b> . <%= task.content %> || <%= task.state %>
+            <a href="/edit/<%= task._id %>">Edytuj</a>
+            <form action="/delete/<%= task._id %>" method="POST" style="display: inline;">
+                <button type="submit">Usuń</button>
+            </form>
+        </li>
+        <% }) %>
+    </ul>
+</main>    
+<% include('../partials/footer') %>

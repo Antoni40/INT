@@ -1,0 +1,15 @@
+<% include('../partials/header') %>
+
+<h2>Edytuj zadanie</h2>
+<form action="/edit/<%= task._id %>" method="POST">
+    <input type="text" name="title" value="<%= task.title %>" required><br>
+    <textarea name="content"><%= task.content %></textarea><br>
+    <select name="state">
+        <option value="do zrobienia" <%= (task.state === 'do zrobienia') ? 'selected' : '' %>>Do zrobienia</option>
+        <option value="w toku" <%= (task.state === 'w toku') ? 'selected' : '' %>>W toku</option>
+        <option value="zakończone" <%= (task.state === 'zakończone') ? 'selected' : '' %>>Zakończone</option>
+    </select><br>
+    <button type="submit">Zapisz zmiany</button>
+</form>
+
+<% include('../partials/footer') %>

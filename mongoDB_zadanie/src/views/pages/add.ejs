@@ -1,0 +1,16 @@
+<% include('../partials/header') %>
+<main>
+    <h2>Dodaj zadanie</h2>
+    <form action="/add" method="POST">
+        <input type="text" name="title" placeholder="Tytuł" required><br>
+        <textarea name="content" placeholder="Opis"></textarea><br>
+        <select name="state">
+            <option value="do zrobienia">Do zrobienia</option>
+            <option value="w toku">W toku</option>
+            <option value="zakończone">Zakończone</option>
+        </select><br>
+        <button type="submit">Zapisz</button>
+    </form>
+</main>
+
+<% include('../partials/footer') %>
