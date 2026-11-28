@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oryginalny tytuł</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+        <form method="POST" action="/new">
+            <fieldset>
+                <legend>Dodaj nowe zadanie</legend>
+                <label for="title">Tytuł:</label>
+                <input type="text" id="title" name="title" required>
+                <br>
+                <label for="description">Treść:</label>
+                <textarea name="description" id="description" required></textarea>
+                <br>
+                <label for="state">Stan:</label>
+                <select name="state" id="state" required>
+                    <option value="do zrobienia">Do zrobienia</option>
+                    <option value="w trakcie">W trakcie</option>
+                    <option value="zakończone">Zakończone</option>
+                </select><br>
+                <button type="submit">Dodaj zadanie</button>
+            </fieldset>
+        </form>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>

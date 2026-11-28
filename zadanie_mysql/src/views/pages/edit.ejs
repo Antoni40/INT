@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oryginalny tytuł</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    <main>
+        <form method="POST" action="/edit/<%= task.id %>">
+            <fieldset>
+                <legend>Edytuj zadanie</legend>
+                <label for="title">Tytuł:</label>
+                <input type="text" id="title" name="title" value="<%= task.title %>" required>
+                <br>
+                <label for="description">Treść:</label>
+                <textarea name="description" id="description" required><%= task.description %></textarea>
+                <br>
+                <label for="state">Stan:</label>
+                <select name="state" id="state" required>
+                    <option value="do zrobienia" <%= task.state === 'do zrobienia' ? 'selected' : '' %>>Do zrobienia</option>
+                    <option value="w trakcie" <%= task.state === 'w trakcie' ? 'selected' : '' %>>W trakcie</option>
+                    <option value="zakończone" <%= task.state === 'zakończone' ? 'selected' : '' %>>Zakończone</option>
+                </select><br>
+                <button type="submit">Zapisz zmiany</button>
+            </fieldset>
+        </form>
+    </main>
+    <%- include('../partials/footer') %>
+</body>
+</html>
